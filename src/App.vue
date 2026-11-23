@@ -203,8 +203,11 @@ const projects = [
     featured: true,
     type: "Browser arcade fighting game",
     stack: ["JavaScript", "HTML5", "CSS3", "Responsive Touch Controls"],
+    // summary:
+    //   "Single-player arcade fighter set in Tondo, Manila, where players control Juan through nine challengers using keyboard or mobile touch controls.",
+    //JT-2026/11/23 - set the game description in the philippines instead of tondo, manila
     summary:
-      "Single-player arcade fighter set in Tondo, Manila, where players control Juan through nine challengers using keyboard or mobile touch controls.",
+      "Single-player arcade fighter set in the Philippines, where players control Juan through nine challengers using keyboard or mobile touch controls.",
     link: "https://pinoy-struggle.vercel.app/",
     linkLabel: "Play game",
     repository: "https://github.com/josephntiotangco/pinoy-struggle",
