@@ -365,7 +365,7 @@ function moveEvidence(direction) {
         <p class="eyebrow">{{ profile.role }}</p>
         <!-- <h1 id="hero-title">Software Engineer building practical business applications and full-stack systems.</h1> -->
         <!-- JT-2026/11/23 - lead with concrete work instead of repeating the job title -->
-        <h1 id="hero-title">I build and support business software, from POS and ERP integrations to full-stack web apps.</h1>
+        <h1 id="hero-title">I build and support business software, from POS and ERP integrations to full-stack web apps and the browser game Pinoy Struggle.</h1>
         <p class="heroText">{{ profile.summary }}</p>
         <div class="roleStrip" aria-label="Software engineering focus areas">
           <!-- <span>Current Software Engineer</span> -->
