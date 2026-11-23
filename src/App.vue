@@ -4,8 +4,11 @@ import { computed, ref } from "vue";
 const profile = {
   name: "Joseph Nunag-Tiotangco",
   role: "Software Engineer",
+  // summary:
+  //   "Software Engineer experienced in business application development, system enhancement, API and database-backed workflows, production support, and full-stack project implementation. My background in audit and business analysis gives me a stronger ability to understand business rules, trace issues, and build practical software solutions.",
+  //JT-2026/11/23 - write the profile summary in first person
   summary:
-    "Software Engineer experienced in business application development, system enhancement, API and database-backed workflows, production support, and full-stack project implementation. My background in audit and business analysis gives me a stronger ability to understand business rules, trace issues, and build practical software solutions.",
+    "I’m a software engineer with experience in business application development, system enhancement, API and database-backed workflows, production support, and full-stack projects. My background in audit and business analysis helps me understand business rules, trace issues, and build practical solutions.",
   links: [
     {
       label: "GitHub",
@@ -28,24 +31,33 @@ const capabilities = [
     // details:
     //   "C#, .NET, Ruby on Rails, PHP, Avalonia UI, WPF, Xamarin Forms, issue analysis, debugging, maintenance, and production support."
     //JT-2026/10/03 - describe application engineering outcomes clearly
+    // details:
+    //   "Develops, enhances, and supports business applications using C# and .NET, including issue investigation, debugging, maintenance, and production support."
+    //JT-2026/11/23 - write capability descriptions in first person
     details:
-      "Develops, enhances, and supports business applications using C# and .NET, including issue investigation, debugging, maintenance, and production support."
+      "I develop, enhance, and support business applications in C# and .NET, including issue investigation, debugging, maintenance, and production support."
   },
   {
     title: "Business Systems",
     // details:
     //   "Requirements analysis, functional specifications, workflow review, user acceptance testing, go-live support, and client issue handling."
     //JT-2026/10/03 - describe business systems work in employer-facing terms
+    // details:
+    //   "Turns business requirements into practical software features through process analysis, clear documentation, testing, go-live preparation, and client support."
+    //JT-2026/11/23 - write capability descriptions in first person
     details:
-      "Turns business requirements into practical software features through process analysis, clear documentation, testing, go-live preparation, and client support."
+      "I turn business requirements into working features through process analysis, documentation, testing, go-live preparation, and client support."
   },
   {
     title: "Full-Stack Development",
     // details:
     //   "Vue, Vite, Pinia, Axios, ASP.NET Core Web API, authentication flows, dashboards, reports, and database-backed applications."
     //JT-2026/10/03 - describe full stack work in hr-friendly language
+    // details:
+    //   "Delivers complete web applications with user-facing pages, backend services, databases, secure user accounts, dashboards, reports, and e-commerce workflows using modern .NET and Blazor."
+    //JT-2026/11/23 - write capability descriptions in first person
     details:
-      "Delivers complete web applications with user-facing pages, backend services, databases, secure user accounts, dashboards, reports, and e-commerce workflows using modern .NET and Blazor."
+      "I build complete web applications: user-facing pages, backend services, databases, secure accounts, dashboards, reports, and e-commerce workflows with .NET and Blazor."
   },
   {
     // title: "Mobile and Utilities",
@@ -53,8 +65,11 @@ const capabilities = [
     title: "Mobile Development and AI-Assisted Delivery",
     // details:
     //   ".NET MAUI, Kotlin Android, Jetpack Compose, Room, WorkManager, QR scanning, SMS scheduling, and local data workflows."
+    // details:
+    //   "Builds cross-platform mobile applications using .NET MAUI, C#, and XAML, while using AI-assisted tools for research, analysis, prototyping, documentation, and productivity improvements with human review."
+    //JT-2026/11/23 - write capability descriptions in first person
     details:
-      "Builds cross-platform mobile applications using .NET MAUI, C#, and XAML, while using AI-assisted tools for research, analysis, prototyping, documentation, and productivity improvements with human review."
+      "I build cross-platform mobile apps with .NET MAUI, C#, and XAML. I also use AI tools for research, prototyping, and documentation, always with human review."
   }
 ];
 
@@ -184,6 +199,8 @@ const projects = [
   //JT-2026/11/19 - add pinoy struggle browser game project with preview
   {
     name: "Pinoy Struggle",
+    //JT-2026/11/23 - mark pinoy struggle as the featured project
+    featured: true,
     type: "Browser arcade fighting game",
     stack: ["JavaScript", "HTML5", "CSS3", "Responsive Touch Controls"],
     summary:
@@ -343,10 +360,14 @@ function moveEvidence(direction) {
     <section class="hero" aria-labelledby="hero-title">
       <div class="heroCopy">
         <p class="eyebrow">{{ profile.role }}</p>
-        <h1 id="hero-title">Software Engineer building practical business applications and full-stack systems.</h1>
+        <!-- <h1 id="hero-title">Software Engineer building practical business applications and full-stack systems.</h1> -->
+        <!-- JT-2026/11/23 - lead with concrete work instead of repeating the job title -->
+        <h1 id="hero-title">I build and support business software, from POS and ERP integrations to full-stack web apps.</h1>
         <p class="heroText">{{ profile.summary }}</p>
         <div class="roleStrip" aria-label="Software engineering focus areas">
-          <span>Current Software Engineer</span>
+          <!-- <span>Current Software Engineer</span> -->
+          <!-- JT-2026/11/23 - replace the repeated job title with a concrete focus area -->
+          <span>POS and ERP integration</span>
           <span>.NET and Vue</span>
           <span>API and database workflows</span>
           <span>Production support</span>
@@ -373,7 +394,9 @@ function moveEvidence(direction) {
           <p>
             <!-- Software Engineer working on .NET, Vue, APIs, system enhancements, and production support. -->
             <!-- JT-2026/10/03 - align profile summary with the broader engineering headline -->
-            Software Engineer building practical business applications, full-stack systems, and reliable operational workflows.
+            <!-- Software Engineer building practical business applications, full-stack systems, and reliable operational workflows. -->
+            <!-- JT-2026/11/23 - state the experience span instead of repeating the headline -->
+            Over a decade across internal audit, business analysis, and software development.
           </p>
         </div>
       </aside>
@@ -382,7 +405,9 @@ function moveEvidence(direction) {
     <section class="section" aria-labelledby="capability-title">
       <div class="sectionHeading">
         <p class="eyebrow">Capability</p>
-        <h2 id="capability-title">Technical capability grounded in workplace execution.</h2>
+        <!-- <h2 id="capability-title">Technical capability grounded in workplace execution.</h2> -->
+        <!-- JT-2026/11/23 - use a plain heading for the capability section -->
+        <h2 id="capability-title">What I do day to day</h2>
       </div>
       <div class="capabilityGrid">
         <article v-for="capability in capabilities" :key="capability.title">
@@ -394,7 +419,9 @@ function moveEvidence(direction) {
       <div class="technicalSkillsPanel" aria-labelledby="technical-skills-title">
         <div class="technicalSkillsHeading">
           <p class="eyebrow">Technical Skills</p>
-          <h3 id="technical-skills-title">Tools and technologies used across projects and workplace delivery.</h3>
+          <!-- <h3 id="technical-skills-title">Tools and technologies used across projects and workplace delivery.</h3> -->
+          <!-- JT-2026/11/23 - shorten the skills heading -->
+          <h3 id="technical-skills-title">What I work with</h3>
         </div>
         <div class="technicalSkillsGrid">
           <section v-for="skillGroup in technicalSkills" :key="skillGroup.category" class="technicalSkillGroup">
@@ -410,7 +437,9 @@ function moveEvidence(direction) {
     <section id="experience" class="section muted" aria-labelledby="experience-title">
       <div class="sectionHeading">
         <p class="eyebrow">Work Experience</p>
-        <h2 id="experience-title">Software engineering role strengthened by audit and business analysis experience.</h2>
+        <!-- <h2 id="experience-title">Software engineering role strengthened by audit and business analysis experience.</h2> -->
+        <!-- JT-2026/11/23 - describe the career path in plain words -->
+        <h2 id="experience-title">From auditing systems to building them</h2>
       </div>
       <div class="timeline">
         <article v-for="job in workExperience" :key="job.company" class="timelineItem">
@@ -427,10 +456,16 @@ function moveEvidence(direction) {
     <section id="projects" class="section" aria-labelledby="projects-title">
       <div class="sectionHeading">
         <p class="eyebrow">Selected Projects</p>
-        <h2 id="projects-title">Side projects and deployed applications.</h2>
+        <!-- <h2 id="projects-title">Side projects and deployed applications.</h2> -->
+        <!-- JT-2026/11/23 - use a plain heading for the projects section -->
+        <h2 id="projects-title">Things I’ve built</h2>
       </div>
       <div class="projects">
-        <article v-for="project in projects" :key="project.name" class="project">
+        <!-- <article v-for="project in projects" :key="project.name" class="project"> -->
+        <!-- JT-2026/11/23 - let a project be marked as featured -->
+        <article v-for="project in projects" :key="project.name" class="project" :class="{ featured: project.featured }">
+          <!-- JT-2026/11/23 - label the featured project -->
+          <p v-if="project.featured" class="projectFeatured">Featured project</p>
           <p class="projectType">{{ project.type }}</p>
           <h3>{{ project.name }}</h3>
           <!-- JT-2026/11/19 - embed an optional live project preview -->
@@ -459,7 +494,9 @@ function moveEvidence(direction) {
     <section id="writing" class="section" aria-labelledby="writing-title">
       <div class="sectionHeading">
         <p class="eyebrow">Writing</p>
-        <h2 id="writing-title">Public writing that supports my software engineering journey.</h2>
+        <!-- <h2 id="writing-title">Public writing that supports my software engineering journey.</h2> -->
+        <!-- JT-2026/11/23 - use a plain heading for the writing section -->
+        <h2 id="writing-title">Writing about the career switch</h2>
       </div>
       <div class="writingGrid">
         <article v-for="item in writingItems" :key="item.title" class="writingItem">
@@ -476,13 +513,20 @@ function moveEvidence(direction) {
     <section id="evidence" class="section muted" aria-labelledby="evidence-title">
       <div class="sectionHeading">
         <p class="eyebrow">Public Evidence</p>
-        <h2 id="evidence-title">Repository, deployed apps, and public project timeline.</h2>
+        <!-- <h2 id="evidence-title">Repository, deployed apps, and public project timeline.</h2> -->
+        <!-- JT-2026/11/23 - use a plain heading for the evidence section -->
+        <h2 id="evidence-title">Where to verify the work</h2>
       </div>
       <div class="evidenceLayout">
         <div class="evidenceCopy">
-          <p>
+          <!-- <p>
             These links and selected public posts support the timeline and authenticity of project
             work. They are presented as professional portfolio evidence and public project references.
+          </p> -->
+          <!-- JT-2026/11/23 - explain the evidence links in plain words -->
+          <p>
+            The links here go to my live apps and code. The posts show when each project was first
+            shared in public.
           </p>
           <dl class="linkList">
             <div>
@@ -530,7 +574,9 @@ function moveEvidence(direction) {
     <section id="training" class="section" aria-labelledby="training-title">
       <div class="sectionHeading">
         <p class="eyebrow">Training & Certifications</p>
-        <h2 id="training-title">Selected learning that supports my engineering practice.</h2>
+        <!-- <h2 id="training-title">Selected learning that supports my engineering practice.</h2> -->
+        <!-- JT-2026/11/23 - use a plain heading for the training section -->
+        <h2 id="training-title">Courses and certifications</h2>
       </div>
       <div class="trainingGrid">
         <article v-for="training in trainings" :key="training.title" class="trainingItem">
@@ -546,7 +592,9 @@ function moveEvidence(direction) {
     <section id="education" class="section muted" aria-labelledby="education-title">
       <div class="sectionHeading">
         <p class="eyebrow">Education</p>
-        <h2 id="education-title">Academic background that supports my software engineering path.</h2>
+        <!-- <h2 id="education-title">Academic background that supports my software engineering path.</h2> -->
+        <!-- JT-2026/11/23 - use a plain heading for the education section -->
+        <h2 id="education-title">Where I studied</h2>
       </div>
       <div class="educationGrid">
         <article v-for="item in education" :key="item.degree" class="educationItem">
@@ -560,15 +608,24 @@ function moveEvidence(direction) {
     <section id="contact" class="section closingSection" aria-labelledby="contact-title">
       <div class="sectionHeading">
         <p class="eyebrow">Contact</p>
-        <h2 id="contact-title">Software Engineer open to application development and full-stack opportunities.</h2>
+        <!-- <h2 id="contact-title">Software Engineer open to application development and full-stack opportunities.</h2> -->
+        <!-- JT-2026/11/23 - state availability directly -->
+        <h2 id="contact-title">Open to application development and full-stack roles</h2>
       </div>
       <div class="closing">
-        <p>
+        <!-- <p>
           This portfolio highlights my software engineering experience in business applications,
           APIs, frontend development, mobile utilities, database-backed workflows, and systems support.
+        </p> -->
+        <!-- JT-2026/11/23 - shorten the closing paragraph -->
+        <p>
+          This site covers my work in business applications, APIs, frontend, mobile, and systems
+          support. Live demos and source code are linked where available.
         </p>
         <a class="button primary" href="https://github.com/josephntiotangco" target="_blank" rel="noreferrer">
-          Review GitHub
+          <!-- Review GitHub -->
+          <!-- JT-2026/11/23 - use a more direct button label -->
+          See my GitHub
         </a>
       </div>
     </section>
@@ -576,6 +633,8 @@ function moveEvidence(direction) {
 
   <footer>
     <span>{{ profile.name }}</span>
-    <span>Software Engineering Portfolio</span>
+    <!-- <span>Software Engineering Portfolio</span> -->
+    <!-- JT-2026/11/23 - drop the repeated job title from the footer -->
+    <span>Portfolio</span>
   </footer>
 </template>
