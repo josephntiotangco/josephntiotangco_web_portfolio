@@ -7,8 +7,11 @@ const profile = {
   // summary:
   //   "Software Engineer experienced in business application development, system enhancement, API and database-backed workflows, production support, and full-stack project implementation. My background in audit and business analysis gives me a stronger ability to understand business rules, trace issues, and build practical software solutions.",
   //JT-2026/11/23 - write the profile summary in first person
+  // summary:
+  //   "I’m a software engineer with experience in business application development, system enhancement, API and database-backed workflows, production support, and full-stack projects. My background in audit and business analysis helps me understand business rules, trace issues, and build practical solutions.",
+  //JT-2026/12/02 - summarize the audit background and engineering work
   summary:
-    "I’m a software engineer with experience in business application development, system enhancement, API and database-backed workflows, production support, and full-stack projects. My background in audit and business analysis helps me understand business rules, trace issues, and build practical solutions.",
+    "My audit background helps me turn business rules into working features and trace production issues.",
   links: [
     {
       label: "GitHub",
@@ -21,6 +24,11 @@ const profile = {
     {
       label: "KFPT Demo",
       href: "https://kfpt-web.vercel.app/"
+    },
+    //JT-2026/12/02 - add the pinoy struggle game to the hero links
+    {
+      label: "Play Pinoy Struggle",
+      href: "https://pinoy-struggle.jnt-side.quest"
     }
   ]
 };
@@ -34,8 +42,10 @@ const capabilities = [
     // details:
     //   "Develops, enhances, and supports business applications using C# and .NET, including issue investigation, debugging, maintenance, and production support."
     //JT-2026/11/23 - write capability descriptions in first person
-    details:
-      "I develop, enhance, and support business applications in C# and .NET, including issue investigation, debugging, maintenance, and production support."
+    // details:
+    //   "I develop, enhance, and support business applications in C# and .NET, including issue investigation, debugging, maintenance, and production support."
+    //JT-2026/12/02 - shorten the application engineering summary
+    details: "I build and maintain C# and .NET applications and resolve production issues."
   },
   {
     title: "Business Systems",
@@ -45,8 +55,10 @@ const capabilities = [
     // details:
     //   "Turns business requirements into practical software features through process analysis, clear documentation, testing, go-live preparation, and client support."
     //JT-2026/11/23 - write capability descriptions in first person
-    details:
-      "I turn business requirements into working features through process analysis, documentation, testing, go-live preparation, and client support."
+    // details:
+    //   "I turn business requirements into working features through process analysis, documentation, testing, go-live preparation, and client support."
+    //JT-2026/12/02 - summarize the business systems workflow
+    details: "I document requirements, validate features with users, and support client rollouts."
   },
   {
     title: "Full-Stack Development",
@@ -56,20 +68,26 @@ const capabilities = [
     // details:
     //   "Delivers complete web applications with user-facing pages, backend services, databases, secure user accounts, dashboards, reports, and e-commerce workflows using modern .NET and Blazor."
     //JT-2026/11/23 - write capability descriptions in first person
-    details:
-      "I build complete web applications: user-facing pages, backend services, databases, secure accounts, dashboards, reports, and e-commerce workflows with .NET and Blazor."
+    // details:
+    //   "I build complete web applications: user-facing pages, backend services, databases, secure accounts, dashboards, reports, and e-commerce workflows with .NET and Blazor."
+    //JT-2026/12/02 - focus the web summary on product features
+    details: "I build web apps from interface to database, including dashboards and checkout flows."
   },
   {
     // title: "Mobile and Utilities",
     //JT-2026/10/03 - include mobile and ai delivery capabilities
-    title: "Mobile Development and AI-Assisted Delivery",
+    // title: "Mobile Development and AI-Assisted Delivery",
+    //JT-2026/12/02 - shorten the mobile and ai card title
+    title: "Mobile Development & AI",
     // details:
     //   ".NET MAUI, Kotlin Android, Jetpack Compose, Room, WorkManager, QR scanning, SMS scheduling, and local data workflows."
     // details:
     //   "Builds cross-platform mobile applications using .NET MAUI, C#, and XAML, while using AI-assisted tools for research, analysis, prototyping, documentation, and productivity improvements with human review."
     //JT-2026/11/23 - write capability descriptions in first person
-    details:
-      "I build cross-platform mobile apps with .NET MAUI, C#, and XAML. I also use AI tools for research, prototyping, and documentation, always with human review."
+    // details:
+    //   "I build cross-platform mobile apps with .NET MAUI, C#, and XAML. I also use AI tools for research, prototyping, and documentation, always with human review."
+    //JT-2026/12/02 - summarize mobile work and reviewed ai use
+    details: "I build cross-platform apps with .NET MAUI and review AI-assisted prototypes and drafts."
   }
 ];
 
@@ -127,22 +145,28 @@ const workExperience = [
       "Senior Software Developer",
       "Software Engineer"
     ],
-    summary:
-      "Current Software Engineer role after progressing from business analysis into software development. Work includes POS systems, ERP integration, API support, client enhancements, production issue fixing, deployment support, user acceptance testing, and business-rule implementation."
+    // summary:
+    //   "Current Software Engineer role after progressing from business analysis into software development. Work includes POS systems, ERP integration, API support, client enhancements, production issue fixing, deployment support, user acceptance testing, and business-rule implementation."
+    //JT-2026/12/02 - highlight retail engineering responsibilities
+    summary: "Develop and support POS software, ERP integrations, and APIs. Deliver client enhancements and support testing and deployments."
   },
   {
     company: "Eastern Telecommunications Philippines Inc.",
     period: "March 2018 - March 2019",
     roles: ["Auditor III"],
-    summary:
-      "Handled operations audit, process review, audit planning, SAP MM utilization review, customer activation review, billing systems, and inventory systems post-implementation review."
+    // summary:
+    //   "Handled operations audit, process review, audit planning, SAP MM utilization review, customer activation review, billing systems, and inventory systems post-implementation review."
+    //JT-2026/12/02 - summarize operations and systems audit work
+    summary: "Audited operations and reviewed SAP MM, customer activation, billing, and inventory systems."
   },
   {
     company: "Puregold Price Club Inc.",
     period: "August 2013 - March 2018",
     roles: ["Audit Assistant", "Junior Auditor", "Internal Audit roles"],
-    summary:
-      "Built foundation in information systems audit, data integrity review, access control review, SDLC quality assurance, process automation, audit supervision, and documentation."
+    // summary:
+    //   "Built foundation in information systems audit, data integrity review, access control review, SDLC quality assurance, process automation, audit supervision, and documentation."
+    //JT-2026/12/02 - summarize systems audit and quality assurance work
+    summary: "Reviewed IT controls and data integrity, tested system changes, and automated audit workflows."
   }
 ];
 
@@ -151,8 +175,10 @@ const projects = [
     name: "ATOP - Auditor Time Output Progress",
     type: "Full-stack audit workflow",
     stack: ["ASP.NET Core Web API", "Vue 3", "Entity Framework Core", "MySQL", "JWT"],
-    summary:
-      "Audit workflow system for workspace registration, task management, auditor daily updates, dashboard monitoring, report submission, and reviewer workflow.",
+    // summary:
+    //   "Audit workflow system for workspace registration, task management, auditor daily updates, dashboard monitoring, report submission, and reviewer workflow.",
+    //JT-2026/12/02 - highlight the core audit workflow
+    summary: "Assign audit tasks, track daily progress, and submit reports for review.",
     link: "https://auditortimeoutputprogress.vercel.app/"
   },
   {
@@ -161,38 +187,48 @@ const projects = [
     name: "KFPT Web",
     type: "E-commerce web system",
     stack: ["ASP.NET Core", "Vue", "Pinia", "Axios", "SQL Server"],
-    summary:
-      "Backend API and frontend web application covering products, categories, cart, orders, authentication, password reset, email confirmation, and order management.",
+    // summary:
+    //   "Backend API and frontend web application covering products, categories, cart, orders, authentication, password reset, email confirmation, and order management.",
+    //JT-2026/12/02 - summarize the storefront and order workflow
+    summary: "Online storefront with a product catalog, cart, customer accounts, and order management.",
     link: "https://kfpt-web.vercel.app/"
   },
   {
     name: "FriendLy Ice Breaker",
     type: "Cross-platform mobile app",
     stack: [".NET MAUI", "C#", "XAML", "Local JSON"],
-    summary:
-      "Bilingual mobile app with English and Filipino randomized conversation prompts, local question banks, language selection, and mobile-first UI flow."
+    // summary:
+    //   "Bilingual mobile app with English and Filipino randomized conversation prompts, local question banks, language selection, and mobile-first UI flow."
+    //JT-2026/12/02 - highlight bilingual conversation prompts
+    summary: "Mobile app with randomized conversation starters in English and Filipino."
   },
   {
     name: "SMS Scheduler",
     type: "Android utility",
     stack: ["Kotlin", "Jetpack Compose", "Room", "WorkManager", "SmsManager"],
-    summary:
-      "Android application for composing, sending, and scheduling SMS messages with recipient groups, contacts integration, selected weekday schedules, and reboot handling."
+    // summary:
+    //   "Android application for composing, sending, and scheduling SMS messages with recipient groups, contacts integration, selected weekday schedules, and reboot handling."
+    //JT-2026/12/02 - highlight recurring group messages
+    summary: "Android utility for scheduling recurring text messages to contacts and groups."
   },
   {
     name: "QRCodeScanner",
     type: "Mobile scanner",
     stack: [".NET MAUI", "ZXing.Net.Maui", "Camera API"],
-    summary:
-      "QR scanning utility that detects QR values through the camera, displays scanned results, opens valid links, and supports reset behavior."
+    // summary:
+    //   "QR scanning utility that detects QR values through the camera, displays scanned results, opens valid links, and supports reset behavior."
+    //JT-2026/12/02 - summarize scanning and opening links
+    summary: "Scans QR codes and opens valid links from the results."
   },
   //JT-2026/11/16 - add godot classic ro client project
   {
     name: "Classic RO Godot Client",
     type: "Game development prototype",
     stack: ["Godot 4.7", "C#", ".NET 8", "rAthena", "Shaders"],
-    summary:
-      "Experimental classic MMORPG client built with Godot and C#, featuring local rAthena connectivity, character selection, map loading, NPC interaction, chat, and HUD workflows.",
+    // summary:
+    //   "Experimental classic MMORPG client built with Godot and C#, featuring local rAthena connectivity, character selection, map loading, NPC interaction, chat, and HUD workflows.",
+    //JT-2026/12/02 - summarize the playable prototype features
+    summary: "Experimental MMORPG client with character selection, map loading, NPC interactions, and chat on a local rAthena server.",
     link: "https://github.com/josephntiotangco/godot-classicro",
     linkLabel: "View source on GitHub"
   },
@@ -206,8 +242,11 @@ const projects = [
     // summary:
     //   "Single-player arcade fighter set in Tondo, Manila, where players control Juan through nine challengers using keyboard or mobile touch controls.",
     //JT-2026/11/23 - set the game description in the philippines instead of tondo, manila
+    // summary:
+    //   "Single-player arcade fighter set in the Philippines, where players control Juan through nine challengers using keyboard or mobile touch controls.",
+    //JT-2026/12/02 - describe the expanded roster and three game modes
     summary:
-      "Single-player arcade fighter set in the Philippines, where players control Juan through nine challengers using keyboard or mobile touch controls.",
+      "Browser arcade game set in the Philippines with five playable fighters. Face 25 Arena opponents, clear 36 Survival waves across 12 arenas, or play the nine-chapter Street Run solo or in local two-player co-op. Includes online leaderboards.",
     link: "https://pinoy-struggle.vercel.app/",
     linkLabel: "Play game",
     repository: "https://github.com/josephntiotangco/pinoy-struggle",
@@ -222,22 +261,28 @@ const trainings = [
     // meta: "iRipple Inc. - Certificate of Recognition",
     //JT-2026/10/01 - add recognition month for credential ordering
     meta: "iRipple Inc. - Certificate of Recognition - September 2026",
-    focus:
-      "Recognized for AI fluency, innovative use of artificial intelligence, and applying AI to improve productivity and create meaningful organizational impact."
+    // focus:
+    //   "Recognized for AI fluency, innovative use of artificial intelligence, and applying AI to improve productivity and create meaningful organizational impact."
+    //JT-2026/12/02 - summarize the workplace ai recognition
+    focus: "Recognized for applying AI to improve workplace productivity."
   },
   //JT-2026/10/03 - add net maui mobile development course credential
   {
     title: "Build Mobile Apps with .NET MAUI, C#, and XAML",
     meta: "Udemy - October 2026 - 8.5 hours",
-    focus:
-      "Cross-platform mobile application development using .NET MAUI, C#, and XAML."
+    // focus:
+    //   "Cross-platform mobile application development using .NET MAUI, C#, and XAML."
+    //JT-2026/12/02 - avoid repeating the tools named in the course title
+    focus: "Cross-platform mobile app development."
   },
   //JT-2026/10/01 - add blazor net 9 course credential
   {
     title: "Blazor - The Complete Guide [.NET 9] [2025] [E-commerce]",
     meta: "Udemy - October 2026 - 11 hours",
-    focus:
-      "Blazor and .NET 9 application development with e-commerce implementation concepts."
+    // focus:
+    //   "Blazor and .NET 9 application development with e-commerce implementation concepts."
+    //JT-2026/12/02 - summarize the practical course focus
+    focus: "Building an online storefront."
   },
   {
     title: "Foundational C# with Microsoft",
@@ -285,14 +330,18 @@ const education = [
   {
     degree: "Master in Information Technology - 30 academic units completed",
     school: "Pamantasan ng Lungsod ng Maynila",
-    focus:
-      "Graduate-level IT coursework that strengthened my foundation in systems analysis, software development concepts, database-oriented thinking, IT project work, research discipline, and the broader role of information systems in organizations."
+    // focus:
+    //   "Graduate-level IT coursework that strengthened my foundation in systems analysis, software development concepts, database-oriented thinking, IT project work, research discipline, and the broader role of information systems in organizations."
+    //JT-2026/12/02 - summarize graduate coursework
+    focus: "Systems analysis, software development, databases, IT projects, and research."
   },
   {
     degree: "Bachelor of Science in Commerce, Major in Internal Auditing",
     school: "Far Eastern University",
-    focus:
-      "Developed the analytical, documentation, control review, risk assessment, and evidence-based thinking that later supported my work in information systems audit, business analysis, and software engineering."
+    // focus:
+    //   "Developed the analytical, documentation, control review, risk assessment, and evidence-based thinking that later supported my work in information systems audit, business analysis, and software engineering."
+    //JT-2026/12/02 - summarize the audit degree focus
+    focus: "Risk assessment, internal controls, and audit documentation."
   }
 ];
 
@@ -324,8 +373,10 @@ const writingItems = [
   {
     title: "From Internal Auditor to Software Engineer",
     platform: "DEV Community - August 2020",
-    summary:
-      "A public career-transition article written during the pandemic period, documenting my move from audit and process work into software development.",
+    // summary:
+    //   "A public career-transition article written during the pandemic period, documenting my move from audit and process work into software development.",
+    //JT-2026/12/02 - shorten the article description
+    summary: "How I moved from internal audit into software development.",
     link: "https://dev.to/josephntiotangco/from-internal-auditor-to-software-engineer-21gf"
   }
 ];
@@ -365,13 +416,17 @@ function moveEvidence(direction) {
         <p class="eyebrow">{{ profile.role }}</p>
         <!-- <h1 id="hero-title">Software Engineer building practical business applications and full-stack systems.</h1> -->
         <!-- JT-2026/11/23 - lead with concrete work instead of repeating the job title -->
-        <h1 id="hero-title">I build and support business software, from POS and ERP integrations to full-stack web apps and the browser game Pinoy Struggle.</h1>
+        <!-- <h1 id="hero-title">I build and support business software, from POS and ERP integrations to full-stack web apps and the browser game Pinoy Struggle.</h1> -->
+        <!-- JT-2026/12/02 - shorten the headline while keeping the featured game -->
+        <h1 id="hero-title">I build business software and Pinoy Struggle, a browser game.</h1>
         <p class="heroText">{{ profile.summary }}</p>
         <div class="roleStrip" aria-label="Software engineering focus areas">
           <!-- <span>Current Software Engineer</span> -->
           <!-- JT-2026/11/23 - replace the repeated job title with a concrete focus area -->
           <span>POS and ERP integration</span>
-          <span>.NET and Vue</span>
+          <!-- <span>.NET and Vue</span> -->
+          <!-- JT-2026/12/02 - name the capability instead of the frameworks -->
+          <span>Full-stack web apps</span>
           <span>API and database workflows</span>
           <span>Production support</span>
         </div>
@@ -407,10 +462,12 @@ function moveEvidence(direction) {
 
     <section class="section" aria-labelledby="capability-title">
       <div class="sectionHeading">
-        <p class="eyebrow">Capability</p>
+        <!-- <p class="eyebrow">Capability</p> -->
         <!-- <h2 id="capability-title">Technical capability grounded in workplace execution.</h2> -->
         <!-- JT-2026/11/23 - use a plain heading for the capability section -->
-        <h2 id="capability-title">What I do day to day</h2>
+        <!-- <h2 id="capability-title">What I do day to day</h2> -->
+        <!-- JT-2026/12/02 - use one capability heading -->
+        <h2 id="capability-title">Capabilities</h2>
       </div>
       <div class="capabilityGrid">
         <article v-for="capability in capabilities" :key="capability.title">
@@ -421,10 +478,12 @@ function moveEvidence(direction) {
       <!-- JT-2026/10/03 - display categorized technical skills below capability summaries -->
       <div class="technicalSkillsPanel" aria-labelledby="technical-skills-title">
         <div class="technicalSkillsHeading">
-          <p class="eyebrow">Technical Skills</p>
+          <!-- <p class="eyebrow">Technical Skills</p> -->
           <!-- <h3 id="technical-skills-title">Tools and technologies used across projects and workplace delivery.</h3> -->
           <!-- JT-2026/11/23 - shorten the skills heading -->
-          <h3 id="technical-skills-title">What I work with</h3>
+          <!-- <h3 id="technical-skills-title">What I work with</h3> -->
+          <!-- JT-2026/12/02 - use one skills heading -->
+          <h3 id="technical-skills-title">Technical Skills</h3>
         </div>
         <div class="technicalSkillsGrid">
           <section v-for="skillGroup in technicalSkills" :key="skillGroup.category" class="technicalSkillGroup">
@@ -439,10 +498,12 @@ function moveEvidence(direction) {
 
     <section id="experience" class="section muted" aria-labelledby="experience-title">
       <div class="sectionHeading">
-        <p class="eyebrow">Work Experience</p>
+        <!-- <p class="eyebrow">Work Experience</p> -->
         <!-- <h2 id="experience-title">Software engineering role strengthened by audit and business analysis experience.</h2> -->
         <!-- JT-2026/11/23 - describe the career path in plain words -->
-        <h2 id="experience-title">From auditing systems to building them</h2>
+        <!-- <h2 id="experience-title">From auditing systems to building them</h2> -->
+        <!-- JT-2026/12/02 - use one experience heading -->
+        <h2 id="experience-title">Work Experience</h2>
       </div>
       <div class="timeline">
         <article v-for="job in workExperience" :key="job.company" class="timelineItem">
@@ -458,10 +519,12 @@ function moveEvidence(direction) {
 
     <section id="projects" class="section" aria-labelledby="projects-title">
       <div class="sectionHeading">
-        <p class="eyebrow">Selected Projects</p>
+        <!-- <p class="eyebrow">Selected Projects</p> -->
         <!-- <h2 id="projects-title">Side projects and deployed applications.</h2> -->
         <!-- JT-2026/11/23 - use a plain heading for the projects section -->
-        <h2 id="projects-title">Things I’ve built</h2>
+        <!-- <h2 id="projects-title">Things I’ve built</h2> -->
+        <!-- JT-2026/12/02 - use one projects heading -->
+        <h2 id="projects-title">Selected Projects</h2>
       </div>
       <div class="projects">
         <!-- <article v-for="project in projects" :key="project.name" class="project"> -->
@@ -496,10 +559,12 @@ function moveEvidence(direction) {
 
     <section id="writing" class="section" aria-labelledby="writing-title">
       <div class="sectionHeading">
-        <p class="eyebrow">Writing</p>
+        <!-- <p class="eyebrow">Writing</p> -->
         <!-- <h2 id="writing-title">Public writing that supports my software engineering journey.</h2> -->
         <!-- JT-2026/11/23 - use a plain heading for the writing section -->
-        <h2 id="writing-title">Writing about the career switch</h2>
+        <!-- <h2 id="writing-title">Writing about the career switch</h2> -->
+        <!-- JT-2026/12/02 - use one writing heading -->
+        <h2 id="writing-title">Writing</h2>
       </div>
       <div class="writingGrid">
         <article v-for="item in writingItems" :key="item.title" class="writingItem">
@@ -515,10 +580,12 @@ function moveEvidence(direction) {
 
     <section id="evidence" class="section muted" aria-labelledby="evidence-title">
       <div class="sectionHeading">
-        <p class="eyebrow">Public Evidence</p>
+        <!-- <p class="eyebrow">Public Evidence</p> -->
         <!-- <h2 id="evidence-title">Repository, deployed apps, and public project timeline.</h2> -->
         <!-- JT-2026/11/23 - use a plain heading for the evidence section -->
-        <h2 id="evidence-title">Where to verify the work</h2>
+        <!-- <h2 id="evidence-title">Where to verify the work</h2> -->
+        <!-- JT-2026/12/02 - name the links and posts directly -->
+        <h2 id="evidence-title">Project Links & Posts</h2>
       </div>
       <div class="evidenceLayout">
         <div class="evidenceCopy">
@@ -527,10 +594,10 @@ function moveEvidence(direction) {
             work. They are presented as professional portfolio evidence and public project references.
           </p> -->
           <!-- JT-2026/11/23 - explain the evidence links in plain words -->
-          <p>
+          <!-- <p>
             The links here go to my live apps and code. The posts show when each project was first
             shared in public.
-          </p>
+          </p> -->
           <dl class="linkList">
             <div>
               <dt>GitHub</dt>
@@ -576,10 +643,12 @@ function moveEvidence(direction) {
 
     <section id="training" class="section" aria-labelledby="training-title">
       <div class="sectionHeading">
-        <p class="eyebrow">Training & Certifications</p>
+        <!-- <p class="eyebrow">Training & Certifications</p> -->
         <!-- <h2 id="training-title">Selected learning that supports my engineering practice.</h2> -->
         <!-- JT-2026/11/23 - use a plain heading for the training section -->
-        <h2 id="training-title">Courses and certifications</h2>
+        <!-- <h2 id="training-title">Courses and certifications</h2> -->
+        <!-- JT-2026/12/02 - use one training heading -->
+        <h2 id="training-title">Training & Certifications</h2>
       </div>
       <div class="trainingGrid">
         <article v-for="training in trainings" :key="training.title" class="trainingItem">
@@ -594,10 +663,12 @@ function moveEvidence(direction) {
 
     <section id="education" class="section muted" aria-labelledby="education-title">
       <div class="sectionHeading">
-        <p class="eyebrow">Education</p>
+        <!-- <p class="eyebrow">Education</p> -->
         <!-- <h2 id="education-title">Academic background that supports my software engineering path.</h2> -->
         <!-- JT-2026/11/23 - use a plain heading for the education section -->
-        <h2 id="education-title">Where I studied</h2>
+        <!-- <h2 id="education-title">Where I studied</h2> -->
+        <!-- JT-2026/12/02 - use one education heading -->
+        <h2 id="education-title">Education</h2>
       </div>
       <div class="educationGrid">
         <article v-for="item in education" :key="item.degree" class="educationItem">
@@ -621,10 +692,10 @@ function moveEvidence(direction) {
           APIs, frontend development, mobile utilities, database-backed workflows, and systems support.
         </p> -->
         <!-- JT-2026/11/23 - shorten the closing paragraph -->
-        <p>
+        <!-- <p>
           This site covers my work in business applications, APIs, frontend, mobile, and systems
           support. Live demos and source code are linked where available.
-        </p>
+        </p> -->
         <a class="button primary" href="https://github.com/josephntiotangco" target="_blank" rel="noreferrer">
           <!-- Review GitHub -->
           <!-- JT-2026/11/23 - use a more direct button label -->
