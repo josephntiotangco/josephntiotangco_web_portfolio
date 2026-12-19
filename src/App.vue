@@ -1,38 +1,61 @@
 <script setup>
-import { computed, ref } from "vue";
+import { computed, nextTick, ref } from "vue";
 
 const profile = {
   name: "Joseph Nunag-Tiotangco",
-  role: "Software Engineer",
+  // role: "Software Engineer",
+  //JT-2026/12/19 - drop the role label above the hero name
   // summary:
   //   "Software Engineer experienced in business application development, system enhancement, API and database-backed workflows, production support, and full-stack project implementation. My background in audit and business analysis gives me a stronger ability to understand business rules, trace issues, and build practical software solutions.",
   //JT-2026/11/23 - write the profile summary in first person
   // summary:
   //   "I’m a software engineer with experience in business application development, system enhancement, API and database-backed workflows, production support, and full-stack projects. My background in audit and business analysis helps me understand business rules, trace issues, and build practical solutions.",
   //JT-2026/12/02 - summarize the audit background and engineering work
+  // summary:
+  //   "My audit background helps me turn business rules into working features and trace production issues.",
+  //JT-2026/12/19 - tell the audit-to-engineering story in the hero intro
   summary:
-    "My audit background helps me turn business rules into working features and trace production issues.",
+    "I audited IT systems at Puregold and Eastern Telecoms from 2013 to 2019, then switched sides and started building them. I'm now a software engineer at iRipple, working on point-of-sale software, ERP integrations and APIs. I also make games.",
   links: [
     {
       label: "GitHub",
       href: "https://github.com/josephntiotangco"
     },
-    {
-      label: "ATOP Demo",
-      href: "https://auditortimeoutputprogress.vercel.app/"
-    },
-    {
-      label: "KFPT Demo",
-      href: "https://kfpt-web.vercel.app/"
-    },
+    // {
+    //   label: "ATOP Demo",
+    //   href: "https://auditortimeoutputprogress.vercel.app/"
+    // },
+    // {
+    //   label: "KFPT Demo",
+    //   href: "https://kfpt-web.vercel.app/"
+    // },
     //JT-2026/12/02 - add the pinoy struggle game to the hero links
+    // {
+    //   label: "Play Pinoy Struggle",
+    //   href: "https://pinoy-struggle.jnt-side.quest"
+    // }
+    //JT-2026/12/19 - keep the hero links to github and the career-switch article; the demos are listed under projects
     {
-      label: "Play Pinoy Struggle",
-      href: "https://pinoy-struggle.jnt-side.quest"
+      label: "Career-switch article",
+      href: "https://dev.to/josephntiotangco/from-internal-auditor-to-software-engineer-21gf"
     }
   ]
 };
 
+//JT-2026/12/19 - split the name so the hero can show it on two lines
+const nameBreak = profile.name.indexOf(" ");
+const firstName = profile.name.slice(0, nameBreak);
+const lastName = profile.name.slice(nameBreak + 1);
+
+//JT-2026/12/19 - add the game shown under the hero intro; the embed and the new-tab link use different urls
+const heroGame = {
+  name: "Pinoy Struggle",
+  embed: "https://pinoy-struggle.vercel.app/",
+  href: "https://pinoy-struggle.jnt-side.quest"
+};
+
+//JT-2026/12/19 - drop the capability cards; the work and projects sections already show this
+/*
 const capabilities = [
   {
     title: "Application Engineering",
@@ -90,8 +113,10 @@ const capabilities = [
     details: "I build cross-platform apps with .NET MAUI and review AI-assisted prototypes and drafts."
   }
 ];
+*/
 
 //JT-2026/10/03 - group verified technical skills for quick portfolio scanning
+/*
 const technicalSkills = [
   {
     category: "Application & Web",
@@ -134,17 +159,66 @@ const technicalSkills = [
     skills: ["Prompt Engineering", "AI Agents", "AI-Assisted Research", "Prototyping", "Documentation", "Human Review"]
   }
 ];
+*/
+
+//JT-2026/12/19 - regroup the skills into plain categories for the tools list and drop the generic entries
+const technicalSkills = [
+  {
+    category: "Web and backend",
+    skills: [
+      "C#",
+      ".NET",
+      "ASP.NET Core",
+      "Blazor",
+      "Entity Framework Core",
+      "Vue 3",
+      "Pinia",
+      "Vite",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "PHP",
+      "Ruby on Rails"
+    ]
+  },
+  {
+    category: "Data and APIs",
+    skills: ["REST APIs", "SQL Server", "MySQL", "JWT authentication"]
+  },
+  {
+    category: "Mobile",
+    skills: [".NET MAUI", "XAML", "Xamarin Forms", "Kotlin", "Jetpack Compose", "Room", "WorkManager"]
+  },
+  {
+    category: "Desktop",
+    skills: ["WPF", "Avalonia UI"]
+  },
+  {
+    category: "Games",
+    skills: ["Godot 4.7", "rAthena", "shaders", "pathfinding", "game networking"]
+  },
+  {
+    category: "Workflow",
+    skills: ["Git", "GitHub", "UAT and go-live support", "production support", "AI coding assistants"]
+  }
+];
 
 const workExperience = [
   {
-    company: "Iripple Inc.",
+    // company: "Iripple Inc.",
+    //JT-2026/12/19 - use the same company spelling as the trainings
+    company: "iRipple Inc.",
     period: "March 2019 - Present",
-    roles: [
-      "Business Analyst",
-      "Senior Business Analyst",
-      "Senior Software Developer",
-      "Software Engineer"
-    ],
+    //JT-2026/12/19 - add a short period for the left column; the full period stays as its title text
+    shortPeriod: "2019 – now",
+    // roles: [
+    //   "Business Analyst",
+    //   "Senior Business Analyst",
+    //   "Senior Software Developer",
+    //   "Software Engineer"
+    // ],
+    //JT-2026/12/19 - write the roles as one line so the progression reads naturally
+    rolesText: "Business Analyst, Senior Business Analyst, Senior Software Developer, now Software Engineer",
     // summary:
     //   "Current Software Engineer role after progressing from business analysis into software development. Work includes POS systems, ERP integration, API support, client enhancements, production issue fixing, deployment support, user acceptance testing, and business-rule implementation."
     //JT-2026/12/02 - highlight retail engineering responsibilities
@@ -153,7 +227,11 @@ const workExperience = [
   {
     company: "Eastern Telecommunications Philippines Inc.",
     period: "March 2018 - March 2019",
-    roles: ["Auditor III"],
+    //JT-2026/12/19 - add a short period for the left column; the full period stays as its title text
+    shortPeriod: "2018 – 2019",
+    // roles: ["Auditor III"],
+    //JT-2026/12/19 - write the roles as one line so every job uses the same field
+    rolesText: "Auditor III",
     // summary:
     //   "Handled operations audit, process review, audit planning, SAP MM utilization review, customer activation review, billing systems, and inventory systems post-implementation review."
     //JT-2026/12/02 - summarize operations and systems audit work
@@ -162,7 +240,11 @@ const workExperience = [
   {
     company: "Puregold Price Club Inc.",
     period: "August 2013 - March 2018",
-    roles: ["Audit Assistant", "Junior Auditor", "Internal Audit roles"],
+    //JT-2026/12/19 - add a short period for the left column; the full period stays as its title text
+    shortPeriod: "2013 – 2018",
+    // roles: ["Audit Assistant", "Junior Auditor", "Internal Audit roles"],
+    //JT-2026/12/19 - write the promotion as a sequence instead of a flat list of roles
+    rolesText: "Audit Assistant, then Junior Auditor and other internal audit roles",
     // summary:
     //   "Built foundation in information systems audit, data integrity review, access control review, SDLC quality assurance, process automation, audit supervision, and documentation."
     //JT-2026/12/02 - summarize systems audit and quality assurance work
@@ -170,10 +252,42 @@ const workExperience = [
   }
 ];
 
+//JT-2026/12/19 - reorder the projects: pinoy struggle first, then the ones with live demos or public source
 const projects = [
+  //JT-2026/11/19 - add pinoy struggle browser game project with preview
+  {
+    name: "Pinoy Struggle",
+    //JT-2026/11/23 - mark pinoy struggle as the featured project
+    // featured: true,
+    //JT-2026/12/19 - drop the featured card; the game is embedded in the hero instead
+    // type: "Browser arcade fighting game",
+    //JT-2026/12/19 - say what it is plainly, in lowercase so it reads after the project name
+    type: "browser arcade game",
+    stack: ["JavaScript", "HTML5", "CSS3", "Responsive Touch Controls"],
+    // summary:
+    //   "Single-player arcade fighter set in Tondo, Manila, where players control Juan through nine challengers using keyboard or mobile touch controls.",
+    //JT-2026/11/23 - set the game description in the philippines instead of tondo, manila
+    // summary:
+    //   "Single-player arcade fighter set in the Philippines, where players control Juan through nine challengers using keyboard or mobile touch controls.",
+    //JT-2026/12/02 - describe the expanded roster and three game modes
+    // summary:
+    //   "Browser arcade game set in the Philippines with five playable fighters. Face 25 Arena opponents, clear 36 Survival waves across 12 arenas, or play the nine-chapter Street Run solo or in local two-player co-op. Includes online leaderboards.",
+    //JT-2026/12/19 - lead with the genre and list the three modes in one sentence
+    summary:
+      "Arcade fighting game set in the Philippines, played in the browser. Five fighters, three modes (25-opponent Arena, 36-wave Survival, and a nine-chapter Street Run with local two-player co-op) and online leaderboards.",
+    link: "https://pinoy-struggle.vercel.app/",
+    // linkLabel: "Play game",
+    //JT-2026/12/19 - shorten the proof label
+    linkLabel: "Play",
+    repository: "https://github.com/josephntiotangco/pinoy-struggle"
+    // embed: "https://pinoy-struggle.vercel.app/"
+    //JT-2026/12/19 - the hero game holds the embed now; project rows no longer embed the game
+  },
   {
     name: "ATOP - Auditor Time Output Progress",
-    type: "Full-stack audit workflow",
+    // type: "Full-stack audit workflow",
+    //JT-2026/12/19 - lowercase the type so it reads after the project name
+    type: "full-stack audit workflow",
     stack: ["ASP.NET Core Web API", "Vue 3", "Entity Framework Core", "MySQL", "JWT"],
     // summary:
     //   "Audit workflow system for workspace registration, task management, auditor daily updates, dashboard monitoring, report submission, and reviewer workflow.",
@@ -185,22 +299,46 @@ const projects = [
     // name: "EcomAPI_kfpt and VueKFPTWeb_Mod",
     //JT-2026/08/13 - simplify deployed project display name
     name: "KFPT Web",
-    type: "E-commerce web system",
+    // type: "E-commerce web system",
+    //JT-2026/12/19 - lowercase the type so it reads after the project name
+    type: "e-commerce web system",
     stack: ["ASP.NET Core", "Vue", "Pinia", "Axios", "SQL Server"],
     // summary:
     //   "Backend API and frontend web application covering products, categories, cart, orders, authentication, password reset, email confirmation, and order management.",
     //JT-2026/12/02 - summarize the storefront and order workflow
     summary: "Online storefront with a product catalog, cart, customer accounts, and order management.",
-    link: "https://kfpt-web.vercel.app/"
+    link: "https://kfpt-web.vercel.app/",
+    //JT-2026/12/19 - add the dated public post that shows when it was first shared
+    post: "/assets/fb-jul-2025.jpg"
+  },
+  //JT-2026/11/16 - add godot classic ro client project
+  {
+    name: "Classic RO Godot Client",
+    // type: "Game development prototype",
+    //JT-2026/12/19 - lowercase the type so it reads after the project name
+    type: "game development prototype",
+    stack: ["Godot 4.7", "C#", ".NET 8", "rAthena", "Shaders"],
+    // summary:
+    //   "Experimental classic MMORPG client built with Godot and C#, featuring local rAthena connectivity, character selection, map loading, NPC interaction, chat, and HUD workflows.",
+    //JT-2026/12/02 - summarize the playable prototype features
+    summary: "Experimental MMORPG client with character selection, map loading, NPC interactions, and chat on a local rAthena server.",
+    // link: "https://github.com/josephntiotangco/godot-classicro",
+    // linkLabel: "View source on GitHub"
+    //JT-2026/12/19 - the link is the source repository, so list it as the repository proof
+    repository: "https://github.com/josephntiotangco/godot-classicro"
   },
   {
     name: "FriendLy Ice Breaker",
-    type: "Cross-platform mobile app",
+    // type: "Cross-platform mobile app",
+    //JT-2026/12/19 - lowercase the type so it reads after the project name
+    type: "cross-platform mobile app",
     stack: [".NET MAUI", "C#", "XAML", "Local JSON"],
     // summary:
     //   "Bilingual mobile app with English and Filipino randomized conversation prompts, local question banks, language selection, and mobile-first UI flow."
     //JT-2026/12/02 - highlight bilingual conversation prompts
-    summary: "Mobile app with randomized conversation starters in English and Filipino."
+    summary: "Mobile app with randomized conversation starters in English and Filipino.",
+    //JT-2026/12/19 - add the dated public post that shows when it was first shared
+    post: "/assets/fb-apr-2026.jpg"
   },
   {
     name: "SMS Scheduler",
@@ -213,116 +351,126 @@ const projects = [
   },
   {
     name: "QRCodeScanner",
-    type: "Mobile scanner",
+    // type: "Mobile scanner",
+    //JT-2026/12/19 - lowercase the type so it reads after the project name
+    type: "mobile scanner",
     stack: [".NET MAUI", "ZXing.Net.Maui", "Camera API"],
     // summary:
     //   "QR scanning utility that detects QR values through the camera, displays scanned results, opens valid links, and supports reset behavior."
     //JT-2026/12/02 - summarize scanning and opening links
-    summary: "Scans QR codes and opens valid links from the results."
-  },
-  //JT-2026/11/16 - add godot classic ro client project
-  {
-    name: "Classic RO Godot Client",
-    type: "Game development prototype",
-    stack: ["Godot 4.7", "C#", ".NET 8", "rAthena", "Shaders"],
-    // summary:
-    //   "Experimental classic MMORPG client built with Godot and C#, featuring local rAthena connectivity, character selection, map loading, NPC interaction, chat, and HUD workflows.",
-    //JT-2026/12/02 - summarize the playable prototype features
-    summary: "Experimental MMORPG client with character selection, map loading, NPC interactions, and chat on a local rAthena server.",
-    link: "https://github.com/josephntiotangco/godot-classicro",
-    linkLabel: "View source on GitHub"
-  },
-  //JT-2026/11/19 - add pinoy struggle browser game project with preview
-  {
-    name: "Pinoy Struggle",
-    //JT-2026/11/23 - mark pinoy struggle as the featured project
-    featured: true,
-    type: "Browser arcade fighting game",
-    stack: ["JavaScript", "HTML5", "CSS3", "Responsive Touch Controls"],
-    // summary:
-    //   "Single-player arcade fighter set in Tondo, Manila, where players control Juan through nine challengers using keyboard or mobile touch controls.",
-    //JT-2026/11/23 - set the game description in the philippines instead of tondo, manila
-    // summary:
-    //   "Single-player arcade fighter set in the Philippines, where players control Juan through nine challengers using keyboard or mobile touch controls.",
-    //JT-2026/12/02 - describe the expanded roster and three game modes
-    summary:
-      "Browser arcade game set in the Philippines with five playable fighters. Face 25 Arena opponents, clear 36 Survival waves across 12 arenas, or play the nine-chapter Street Run solo or in local two-player co-op. Includes online leaderboards.",
-    link: "https://pinoy-struggle.vercel.app/",
-    linkLabel: "Play game",
-    repository: "https://github.com/josephntiotangco/pinoy-struggle",
-    embed: "https://pinoy-struggle.vercel.app/"
+    summary: "Scans QR codes and opens valid links from the results.",
+    //JT-2026/12/19 - add the dated public post that shows when it was first shared
+    post: "/assets/fb-aug-2025.jpg"
   }
 ];
 
+//JT-2026/12/19 - sort the trainings newest first for the table
 const trainings = [
-  //JT-2026/09/30 - add ai champion recognition credential
-  {
-    title: "AI Champion",
-    // meta: "iRipple Inc. - Certificate of Recognition",
-    //JT-2026/10/01 - add recognition month for credential ordering
-    meta: "iRipple Inc. - Certificate of Recognition - September 2026",
-    // focus:
-    //   "Recognized for AI fluency, innovative use of artificial intelligence, and applying AI to improve productivity and create meaningful organizational impact."
-    //JT-2026/12/02 - summarize the workplace ai recognition
-    focus: "Recognized for applying AI to improve workplace productivity."
-  },
   //JT-2026/10/03 - add net maui mobile development course credential
   {
     title: "Build Mobile Apps with .NET MAUI, C#, and XAML",
-    meta: "Udemy - October 2026 - 8.5 hours",
+    // meta: "Udemy - October 2026 - 8.5 hours",
     // focus:
     //   "Cross-platform mobile application development using .NET MAUI, C#, and XAML."
     //JT-2026/12/02 - avoid repeating the tools named in the course title
-    focus: "Cross-platform mobile app development."
+    // focus: "Cross-platform mobile app development."
+    //JT-2026/12/19 - show date, provider, and hours as table columns instead of the meta line, and drop focus
+    date: "Oct 2026",
+    provider: "Udemy",
+    hours: 8.5
   },
   //JT-2026/10/01 - add blazor net 9 course credential
   {
     title: "Blazor - The Complete Guide [.NET 9] [2025] [E-commerce]",
-    meta: "Udemy - October 2026 - 11 hours",
+    // meta: "Udemy - October 2026 - 11 hours",
     // focus:
     //   "Blazor and .NET 9 application development with e-commerce implementation concepts."
     //JT-2026/12/02 - summarize the practical course focus
-    focus: "Building an online storefront."
+    // focus: "Building an online storefront."
+    //JT-2026/12/19 - show date, provider, and hours as table columns instead of the meta line, and drop focus
+    date: "Oct 2026",
+    provider: "Udemy",
+    hours: 11
+  },
+  //JT-2026/09/30 - add ai champion recognition credential
+  {
+    // title: "AI Champion",
+    //JT-2026/12/19 - name the credential type in the course column
+    title: "AI Champion, certificate of recognition",
+    // meta: "iRipple Inc. - Certificate of Recognition",
+    //JT-2026/10/01 - add recognition month for credential ordering
+    // meta: "iRipple Inc. - Certificate of Recognition - September 2026",
+    // focus:
+    //   "Recognized for AI fluency, innovative use of artificial intelligence, and applying AI to improve productivity and create meaningful organizational impact."
+    //JT-2026/12/02 - summarize the workplace ai recognition
+    // focus: "Recognized for applying AI to improve workplace productivity."
+    //JT-2026/12/19 - show date and provider as table columns instead of the meta line, and drop focus
+    date: "Sep 2026",
+    provider: "iRipple Inc."
   },
   {
     title: "Foundational C# with Microsoft",
-    meta: "freeCodeCamp / Microsoft - 2025",
-    focus: "C# fundamentals and .NET development foundation"
+    // meta: "freeCodeCamp / Microsoft - 2025",
+    // focus: "C# fundamentals and .NET development foundation"
+    //JT-2026/12/19 - show date and provider as table columns instead of the meta line, and drop focus; write the two providers with "and"
+    date: "2025",
+    provider: "freeCodeCamp and Microsoft"
   },
   {
     title: "Vue 3 and .NET Full-Stack Real World App",
-    meta: "Udemy - 2025",
-    focus: "Vue frontend, .NET backend, and full-stack application workflow"
+    // meta: "Udemy - 2025",
+    // focus: "Vue frontend, .NET backend, and full-stack application workflow"
+    //JT-2026/12/19 - show date and provider as table columns instead of the meta line, and drop focus
+    date: "2025",
+    provider: "Udemy"
   },
   {
     title: "MS Tech Sessions - Xamarin Hands-On Session",
-    meta: "Mobile .NET Developers Philippines - 2020",
-    focus: "Mobile development exposure within the .NET ecosystem"
+    // meta: "Mobile .NET Developers Philippines - 2020",
+    // focus: "Mobile development exposure within the .NET ecosystem"
+    //JT-2026/12/19 - show date and provider as table columns instead of the meta line, and drop focus
+    date: "2020",
+    provider: "Mobile .NET Developers Philippines"
   },
   {
     title: "Business Analysis",
-    meta: "Mapua University - 2018",
-    focus: "Requirements analysis, documentation, and process understanding"
+    // meta: "Mapua University - 2018",
+    // focus: "Requirements analysis, documentation, and process understanding"
+    //JT-2026/12/19 - show date and provider as table columns instead of the meta line, and drop focus
+    date: "2018",
+    provider: "Mapua University"
   },
   {
     title: "IT Project Management",
-    meta: "BusinessCoach Inc. - 2018",
-    focus: "Project coordination, planning, and implementation support"
+    // meta: "BusinessCoach Inc. - 2018",
+    // focus: "Project coordination, planning, and implementation support"
+    //JT-2026/12/19 - show date and provider as table columns instead of the meta line, and drop focus
+    date: "2018",
+    provider: "BusinessCoach Inc."
   },
   {
     title: "Innovative Thinking System Workshop",
-    meta: "ACG Human Capital Solutions Corporation - 2018",
-    focus: "Structured problem solving, creative thinking, and process improvement"
+    // meta: "ACG Human Capital Solutions Corporation - 2018",
+    // focus: "Structured problem solving, creative thinking, and process improvement"
+    //JT-2026/12/19 - show date and provider as table columns instead of the meta line, and drop focus
+    date: "2018",
+    provider: "ACG Human Capital Solutions Corporation"
   },
   {
     title: "Networking with Windows Active Server",
-    meta: "CNCTC - 2015",
-    focus: "Networking and server administration foundation"
+    // meta: "CNCTC - 2015",
+    // focus: "Networking and server administration foundation"
+    //JT-2026/12/19 - show date and provider as table columns instead of the meta line, and drop focus
+    date: "2015",
+    provider: "CNCTC"
   },
   {
     title: "PC Troubleshooting and Networking",
-    meta: "Microcadd - 2015",
-    focus: "Computer hardware, troubleshooting, and networking fundamentals"
+    // meta: "Microcadd - 2015",
+    // focus: "Computer hardware, troubleshooting, and networking fundamentals"
+    //JT-2026/12/19 - show date and provider as table columns instead of the meta line, and drop focus
+    date: "2015",
+    provider: "Microcadd"
   }
 ];
 
@@ -345,26 +493,40 @@ const education = [
   }
 ];
 
+//JT-2026/12/19 - add a date to each post and sort the posts oldest first
 const evidenceItems = [
   {
     image: "/assets/fb-nov-2021.jpg",
-    caption: "Early desktop application post"
-  },
-  {
-    image: "/assets/fb-aug-2025.jpg",
-    caption: "QR and free website project post"
+    date: "Nov 2021",
+    // caption: "Early desktop application post"
+    //JT-2026/12/19 - drop the word post; the section already lists posts
+    caption: "Early desktop application"
   },
   {
     image: "/assets/fb-jul-2025.jpg",
-    caption: "KFPT web application public post"
+    date: "Jul 2025",
+    // caption: "KFPT web application public post"
+    //JT-2026/12/19 - name the launch the post shows
+    caption: "KFPT Web launch"
+  },
+  {
+    image: "/assets/fb-aug-2025.jpg",
+    date: "Aug 2025",
+    // caption: "QR and free website project post"
+    //JT-2026/12/19 - name the scanner app and drop the word post
+    caption: "QR scanner and a free website project"
   },
   {
     image: "/assets/fb-oct-2025.jpg",
+    date: "Oct 2025",
     caption: "Desktop application memory post"
   },
   {
     image: "/assets/fb-apr-2026.jpg",
-    caption: "FriendLy Ice Breaker mobile app post"
+    date: "Apr 2026",
+    // caption: "FriendLy Ice Breaker mobile app post"
+    //JT-2026/12/19 - drop the word post; the section already lists posts
+    caption: "FriendLy Ice Breaker mobile app"
   }
 ];
 
@@ -372,7 +534,9 @@ const evidenceItems = [
 const writingItems = [
   {
     title: "From Internal Auditor to Software Engineer",
-    platform: "DEV Community - August 2020",
+    // platform: "DEV Community - August 2020",
+    //JT-2026/12/19 - join the platform and month with a comma
+    platform: "DEV Community, August 2020",
     // summary:
     //   "A public career-transition article written during the pandemic period, documenting my move from audit and process work into software development.",
     //JT-2026/12/02 - shorten the article description
@@ -389,21 +553,37 @@ function moveEvidence(direction) {
   selectedEvidence.value =
     (selectedEvidence.value + direction + evidenceItems.length) % evidenceItems.length;
 }
+
+//JT-2026/12/19 - let a project open its dated public post in the posts gallery
+const postsSection = ref(null);
+const postsHeading = ref(null);
+
+function postLabel(image) {
+  const item = evidenceItems.find((entry) => entry.image === image);
+  return item ? `Public post, ${item.date}` : "Public post";
+}
+
+async function showPost(image) {
+  const index = evidenceItems.findIndex((entry) => entry.image === image);
+  if (index === -1) return;
+  selectedEvidence.value = index;
+  await nextTick();
+  postsSection.value?.scrollIntoView();
+  postsHeading.value?.focus({ preventScroll: true });
+}
 </script>
 
 <template>
+  <!-- JT-2026/12/19 - rebuild the page as audit ledger rows; previous layout is in commit d4b241c -->
   <header class="topbar">
-    <a class="brand" href="#top" aria-label="Joseph Nunag-Tiotangco portfolio">
-      <!-- <span class="brandMark">JT</span> -->
-      <!-- JT-2026/08/13 - use personal logo as the portfolio brand mark -->
-      <img class="brandMark" src="/assets/jt-logo-192.png" alt="" aria-hidden="true" />
+    <a class="brand" href="#top">
+      <img class="brandMark" src="/assets/jt-logo-192.png" alt="" width="40" height="40" />
       <span>{{ profile.name }}</span>
     </a>
-    <nav class="nav" aria-label="Primary navigation">
-      <a href="#experience">Experience</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#experience">Work</a>
       <a href="#projects">Projects</a>
-      <a href="#writing">Writing</a>
-      <a href="#evidence">Evidence</a>
+      <a href="#posts">Posts</a>
       <a href="#training">Training</a>
       <a href="#education">Education</a>
       <a href="#contact">Contact</a>
@@ -412,303 +592,181 @@ function moveEvidence(direction) {
 
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="heroCopy">
-        <p class="eyebrow">{{ profile.role }}</p>
-        <!-- <h1 id="hero-title">Software Engineer building practical business applications and full-stack systems.</h1> -->
-        <!-- JT-2026/11/23 - lead with concrete work instead of repeating the job title -->
-        <!-- <h1 id="hero-title">I build and support business software, from POS and ERP integrations to full-stack web apps and the browser game Pinoy Struggle.</h1> -->
-        <!-- JT-2026/12/02 - shorten the headline while keeping the featured game -->
-        <h1 id="hero-title">I build business software and Pinoy Struggle, a browser game.</h1>
-        <p class="heroText">{{ profile.summary }}</p>
-        <div class="roleStrip" aria-label="Software engineering focus areas">
-          <!-- <span>Current Software Engineer</span> -->
-          <!-- JT-2026/11/23 - replace the repeated job title with a concrete focus area -->
-          <span>POS and ERP integration</span>
-          <!-- <span>.NET and Vue</span> -->
-          <!-- JT-2026/12/02 - name the capability instead of the frameworks -->
-          <span>Full-stack web apps</span>
-          <span>API and database workflows</span>
-          <span>Production support</span>
+      <div class="identity">
+        <div class="portraitFrame">
+          <img class="portrait" src="/assets/profile.jpg" :alt="`Portrait of ${profile.name}`" />
         </div>
-        <div class="heroActions" aria-label="Profile links">
-          <a
-            v-for="link in profile.links"
-            :key="link.href"
-            class="button"
-            :class="{ primary: link.label === 'GitHub' }"
-            :href="link.href"
-            target="_blank"
-            rel="noreferrer"
-          >
-            {{ link.label }}
-          </a>
-        </div>
+        <h1 id="hero-title"><span>{{ firstName }}</span> <span>{{ lastName }}</span></h1>
       </div>
-
-      <aside class="profileCard" aria-label="Profile summary">
-        <img src="/assets/profile.jpg" :alt="`Portrait of ${profile.name}`" />
-        <div>
-          <h2>{{ profile.name }}</h2>
-          <p>
-            <!-- Software Engineer working on .NET, Vue, APIs, system enhancements, and production support. -->
-            <!-- JT-2026/10/03 - align profile summary with the broader engineering headline -->
-            <!-- Software Engineer building practical business applications, full-stack systems, and reliable operational workflows. -->
-            <!-- JT-2026/11/23 - state the experience span instead of repeating the headline -->
-            Over a decade across internal audit, business analysis, and software development.
-          </p>
-        </div>
-      </aside>
+      <p class="intro">{{ profile.summary }}</p>
+      <p class="heroLinks">
+        <a v-for="link in profile.links" :key="link.href" :href="link.href" target="_blank" rel="noreferrer">{{ link.label }}</a>
+      </p>
+      <figure class="game">
+        <iframe
+          :src="heroGame.embed"
+          :title="`${heroGame.name}, playable in the page`"
+          loading="lazy"
+          allow="fullscreen"
+        ></iframe>
+        <figcaption>
+          {{ heroGame.name }}, my browser game. Play it here, or
+          <a :href="heroGame.href" target="_blank" rel="noreferrer">open it in a new tab</a>.
+        </figcaption>
+      </figure>
     </section>
 
-    <section class="section" aria-labelledby="capability-title">
-      <div class="sectionHeading">
-        <!-- <p class="eyebrow">Capability</p> -->
-        <!-- <h2 id="capability-title">Technical capability grounded in workplace execution.</h2> -->
-        <!-- JT-2026/11/23 - use a plain heading for the capability section -->
-        <!-- <h2 id="capability-title">What I do day to day</h2> -->
-        <!-- JT-2026/12/02 - use one capability heading -->
-        <h2 id="capability-title">Capabilities</h2>
-      </div>
-      <div class="capabilityGrid">
-        <article v-for="capability in capabilities" :key="capability.title">
-          <h3>{{ capability.title }}</h3>
-          <p>{{ capability.details }}</p>
-        </article>
-      </div>
-      <!-- JT-2026/10/03 - display categorized technical skills below capability summaries -->
-      <div class="technicalSkillsPanel" aria-labelledby="technical-skills-title">
-        <div class="technicalSkillsHeading">
-          <!-- <p class="eyebrow">Technical Skills</p> -->
-          <!-- <h3 id="technical-skills-title">Tools and technologies used across projects and workplace delivery.</h3> -->
-          <!-- JT-2026/11/23 - shorten the skills heading -->
-          <!-- <h3 id="technical-skills-title">What I work with</h3> -->
-          <!-- JT-2026/12/02 - use one skills heading -->
-          <h3 id="technical-skills-title">Technical Skills</h3>
-        </div>
-        <div class="technicalSkillsGrid">
-          <section v-for="skillGroup in technicalSkills" :key="skillGroup.category" class="technicalSkillGroup">
-            <h4>{{ skillGroup.category }}</h4>
-            <ul class="technicalSkillList">
-              <li v-for="skill in skillGroup.skills" :key="skill">{{ skill }}</li>
-            </ul>
-          </section>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience" class="section muted" aria-labelledby="experience-title">
-      <div class="sectionHeading">
-        <!-- <p class="eyebrow">Work Experience</p> -->
-        <!-- <h2 id="experience-title">Software engineering role strengthened by audit and business analysis experience.</h2> -->
-        <!-- JT-2026/11/23 - describe the career path in plain words -->
-        <!-- <h2 id="experience-title">From auditing systems to building them</h2> -->
-        <!-- JT-2026/12/02 - use one experience heading -->
-        <h2 id="experience-title">Work Experience</h2>
-      </div>
-      <div class="timeline">
-        <article v-for="job in workExperience" :key="job.company" class="timelineItem">
+    <section id="experience" class="ledger" aria-labelledby="experience-title">
+      <h2 id="experience-title">Work</h2>
+      <div class="rows">
+        <article v-for="job in workExperience" :key="job.company" class="row job">
+          <p class="period" :title="job.period">{{ job.shortPeriod }}</p>
           <div>
-            <p class="period">{{ job.period }}</p>
             <h3>{{ job.company }}</h3>
-            <p class="roles">{{ job.roles.join(" / ") }}</p>
+            <p class="roles">{{ job.rolesText }}</p>
+            <p class="summary">{{ job.summary }}</p>
           </div>
-          <p>{{ job.summary }}</p>
         </article>
       </div>
     </section>
 
-    <section id="projects" class="section" aria-labelledby="projects-title">
-      <div class="sectionHeading">
-        <!-- <p class="eyebrow">Selected Projects</p> -->
-        <!-- <h2 id="projects-title">Side projects and deployed applications.</h2> -->
-        <!-- JT-2026/11/23 - use a plain heading for the projects section -->
-        <!-- <h2 id="projects-title">Things I’ve built</h2> -->
-        <!-- JT-2026/12/02 - use one projects heading -->
-        <h2 id="projects-title">Selected Projects</h2>
-      </div>
-      <div class="projects">
-        <!-- <article v-for="project in projects" :key="project.name" class="project"> -->
-        <!-- JT-2026/11/23 - let a project be marked as featured -->
-        <article v-for="project in projects" :key="project.name" class="project" :class="{ featured: project.featured }">
-          <!-- JT-2026/11/23 - label the featured project -->
-          <p v-if="project.featured" class="projectFeatured">Featured project</p>
-          <p class="projectType">{{ project.type }}</p>
-          <h3>{{ project.name }}</h3>
-          <!-- JT-2026/11/19 - embed an optional live project preview -->
-          <iframe
-            v-if="project.embed"
-            class="projectEmbed"
-            :src="project.embed"
-            :title="`${project.name} live preview`"
-            loading="lazy"
-            allow="fullscreen"
-          ></iframe>
-          <p>{{ project.summary }}</p>
-          <ul>
-            <li v-for="item in project.stack" :key="item">{{ item }}</li>
+    <section id="projects" class="ledger" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <div class="rows">
+        <article v-for="project in projects" :key="project.name" class="row">
+          <h3>{{ project.name }}<span class="type">, {{ project.type }}</span></h3>
+          <p class="summary">{{ project.summary }}</p>
+          <p class="stack">Built with {{ project.stack.join(", ") }}.</p>
+          <ul v-if="project.link || project.repository || project.post" class="proof" role="list">
+            <li v-if="project.link">
+              <span class="tick" aria-hidden="true">✓</span>
+              <a :href="project.link" target="_blank" rel="noreferrer">{{ project.linkLabel || "Live demo" }}<span class="visuallyHidden">, {{ project.name }}</span></a>
+            </li>
+            <li v-if="project.repository">
+              <span class="tick" aria-hidden="true">✓</span>
+              <a :href="project.repository" target="_blank" rel="noreferrer">Source<span class="visuallyHidden">, {{ project.name }}</span></a>
+            </li>
+            <li v-if="project.post">
+              <span class="tick" aria-hidden="true">✓</span>
+              <button type="button" class="linkButton" @click="showPost(project.post)">{{ postLabel(project.post) }}<span class="visuallyHidden">, {{ project.name }}</span></button>
+            </li>
           </ul>
-          <a v-if="project.link" :href="project.link" target="_blank" rel="noreferrer">
-            <!-- View deployed app -->
-            <!-- JT-2026/11/19 - use project-specific link labels -->
-            {{ project.linkLabel || "View deployed app" }}
-          </a>
-          <a v-if="project.repository" :href="project.repository" target="_blank" rel="noreferrer">View source on GitHub</a>
+        </article>
+        <p class="row legend">
+          <span class="tick" role="img" aria-label="A tick">✓</span>
+          marks work you can check yourself: a live demo, public source code, or a dated public post.
+        </p>
+      </div>
+    </section>
+
+    <section class="ledger" aria-labelledby="tools-title">
+      <h2 id="tools-title">Tools</h2>
+      <dl class="rows">
+        <div v-for="group in technicalSkills" :key="group.category" class="row toolRow">
+          <dt>{{ group.category }}</dt>
+          <dd>{{ group.skills.join(", ") }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="writing" class="ledger" aria-labelledby="writing-title">
+      <h2 id="writing-title">Writing</h2>
+      <div class="rows">
+        <article v-for="item in writingItems" :key="item.title" class="row">
+          <h3><a :href="item.link" target="_blank" rel="noreferrer">{{ item.title }}</a></h3>
+          <p class="meta">{{ item.platform }}</p>
+          <p class="summary">{{ item.summary }}</p>
         </article>
       </div>
     </section>
 
-    <section id="writing" class="section" aria-labelledby="writing-title">
-      <div class="sectionHeading">
-        <!-- <p class="eyebrow">Writing</p> -->
-        <!-- <h2 id="writing-title">Public writing that supports my software engineering journey.</h2> -->
-        <!-- JT-2026/11/23 - use a plain heading for the writing section -->
-        <!-- <h2 id="writing-title">Writing about the career switch</h2> -->
-        <!-- JT-2026/12/02 - use one writing heading -->
-        <h2 id="writing-title">Writing</h2>
-      </div>
-      <div class="writingGrid">
-        <article v-for="item in writingItems" :key="item.title" class="writingItem">
-          <p class="writingMeta">{{ item.platform }}</p>
-          <h3>{{ item.title }}</h3>
-          <p>{{ item.summary }}</p>
-          <a :href="item.link" target="_blank" rel="noreferrer">
-            Read article
-          </a>
-        </article>
-      </div>
-    </section>
-
-    <section id="evidence" class="section muted" aria-labelledby="evidence-title">
-      <div class="sectionHeading">
-        <!-- <p class="eyebrow">Public Evidence</p> -->
-        <!-- <h2 id="evidence-title">Repository, deployed apps, and public project timeline.</h2> -->
-        <!-- JT-2026/11/23 - use a plain heading for the evidence section -->
-        <!-- <h2 id="evidence-title">Where to verify the work</h2> -->
-        <!-- JT-2026/12/02 - name the links and posts directly -->
-        <h2 id="evidence-title">Project Links & Posts</h2>
-      </div>
-      <div class="evidenceLayout">
-        <div class="evidenceCopy">
-          <!-- <p>
-            These links and selected public posts support the timeline and authenticity of project
-            work. They are presented as professional portfolio evidence and public project references.
-          </p> -->
-          <!-- JT-2026/11/23 - explain the evidence links in plain words -->
-          <!-- <p>
-            The links here go to my live apps and code. The posts show when each project was first
-            shared in public.
-          </p> -->
-          <dl class="linkList">
-            <div>
-              <dt>GitHub</dt>
-              <dd>
-                <a href="https://github.com/josephntiotangco" target="_blank" rel="noreferrer">
-                  github.com/josephntiotangco
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt>KFPT Web</dt>
-              <dd>
-                <a href="https://kfpt-web.vercel.app/" target="_blank" rel="noreferrer">
-                  kfpt-web.vercel.app
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt>ATOP</dt>
-              <dd>
-                <a
-                  href="https://auditortimeoutputprogress.vercel.app/"
-                  target="_blank"
-                  rel="noreferrer"
+    <section id="posts" ref="postsSection" class="ledger" aria-labelledby="posts-title">
+      <h2 id="posts-title" ref="postsHeading" tabindex="-1">Public posts</h2>
+      <div class="rows">
+        <div class="row">
+          <p class="postsIntro">Screenshots of my public Facebook posts, kept as dated proof of when each project was first shown.</p>
+          <div class="postViewer">
+            <ul class="postList" role="list">
+              <li v-for="(item, index) in evidenceItems" :key="item.image">
+                <button
+                  type="button"
+                  class="postButton"
+                  :aria-current="index === selectedEvidence ? 'true' : null"
+                  @click="selectedEvidence = index"
                 >
-                  auditortimeoutputprogress.vercel.app
-                </a>
-              </dd>
+                  <span class="tick" aria-hidden="true">✓</span>
+                  <span class="postDate">{{ item.date }}</span> <span class="postCaption">{{ item.caption }}</span>
+                </button>
+              </li>
+            </ul>
+            <div>
+              <figure class="postFigure">
+                <img :src="currentEvidence.image" :alt="`Screenshot of my public Facebook post from ${currentEvidence.date}`" />
+                <figcaption aria-live="polite">{{ currentEvidence.date }}, {{ currentEvidence.caption }}</figcaption>
+              </figure>
+              <div class="postNav">
+                <button type="button" class="linkButton" @click="moveEvidence(-1)">Previous</button>
+                <button type="button" class="linkButton" @click="moveEvidence(1)">Next</button>
+                <span>{{ selectedEvidence + 1 }} of {{ evidenceItems.length }}</span>
+              </div>
             </div>
-          </dl>
-        </div>
-
-        <div class="evidenceGallery" aria-label="Selected public project posts">
-          <button type="button" aria-label="Previous evidence" @click="moveEvidence(-1)">‹</button>
-          <figure>
-            <img :src="currentEvidence.image" :alt="currentEvidence.caption" />
-            <figcaption>{{ currentEvidence.caption }}</figcaption>
-          </figure>
-          <button type="button" aria-label="Next evidence" @click="moveEvidence(1)">›</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="training" class="section" aria-labelledby="training-title">
-      <div class="sectionHeading">
-        <!-- <p class="eyebrow">Training & Certifications</p> -->
-        <!-- <h2 id="training-title">Selected learning that supports my engineering practice.</h2> -->
-        <!-- JT-2026/11/23 - use a plain heading for the training section -->
-        <!-- <h2 id="training-title">Courses and certifications</h2> -->
-        <!-- JT-2026/12/02 - use one training heading -->
-        <h2 id="training-title">Training & Certifications</h2>
-      </div>
-      <div class="trainingGrid">
-        <article v-for="training in trainings" :key="training.title" class="trainingItem">
-          <div>
-            <h3>{{ training.title }}</h3>
-            <p class="trainingMeta">{{ training.meta }}</p>
           </div>
-          <p>{{ training.focus }}</p>
-        </article>
+        </div>
       </div>
     </section>
 
-    <section id="education" class="section muted" aria-labelledby="education-title">
-      <div class="sectionHeading">
-        <!-- <p class="eyebrow">Education</p> -->
-        <!-- <h2 id="education-title">Academic background that supports my software engineering path.</h2> -->
-        <!-- JT-2026/11/23 - use a plain heading for the education section -->
-        <!-- <h2 id="education-title">Where I studied</h2> -->
-        <!-- JT-2026/12/02 - use one education heading -->
-        <h2 id="education-title">Education</h2>
+    <section id="training" class="ledger" aria-labelledby="training-title">
+      <h2 id="training-title">Training</h2>
+      <div class="rows">
+        <div class="tableWrap">
+          <table class="trainingTable">
+            <caption class="visuallyHidden">Training and certifications</caption>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Course</th>
+                <th scope="col">Provider</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="training in trainings" :key="training.title">
+                <td class="date">{{ training.date }}</td>
+                <th scope="row">
+                  {{ training.title }}
+                  <span v-if="training.hours" class="hours">({{ training.hours }} hours)</span>
+                </th>
+                <td>{{ training.provider }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
-      <div class="educationGrid">
-        <article v-for="item in education" :key="item.degree" class="educationItem">
-          <p class="educationSchool">{{ item.school }}</p>
+    </section>
+
+    <section id="education" class="ledger" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <div class="rows">
+        <article v-for="item in education" :key="item.degree" class="row">
           <h3>{{ item.degree }}</h3>
-          <p>{{ item.focus }}</p>
+          <p class="school">{{ item.school }}</p>
+          <p class="summary muted">{{ item.focus }}</p>
         </article>
       </div>
     </section>
 
-    <section id="contact" class="section closingSection" aria-labelledby="contact-title">
-      <div class="sectionHeading">
-        <p class="eyebrow">Contact</p>
-        <!-- <h2 id="contact-title">Software Engineer open to application development and full-stack opportunities.</h2> -->
-        <!-- JT-2026/11/23 - state availability directly -->
-        <h2 id="contact-title">Open to application development and full-stack roles</h2>
-      </div>
-      <div class="closing">
-        <!-- <p>
-          This portfolio highlights my software engineering experience in business applications,
-          APIs, frontend development, mobile utilities, database-backed workflows, and systems support.
-        </p> -->
-        <!-- JT-2026/11/23 - shorten the closing paragraph -->
-        <!-- <p>
-          This site covers my work in business applications, APIs, frontend, mobile, and systems
-          support. Live demos and source code are linked where available.
-        </p> -->
-        <a class="button primary" href="https://github.com/josephntiotangco" target="_blank" rel="noreferrer">
-          <!-- Review GitHub -->
-          <!-- JT-2026/11/23 - use a more direct button label -->
-          See my GitHub
-        </a>
+    <section id="contact" class="ledger" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <div class="rows">
+        <div class="row">
+          <p class="summary">I'm open to application development and full-stack roles. You can find my code and contact details on GitHub.</p>
+          <p class="contactLink"><a href="https://github.com/josephntiotangco" target="_blank" rel="noreferrer">github.com/josephntiotangco</a></p>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="footer">
     <span>{{ profile.name }}</span>
-    <!-- <span>Software Engineering Portfolio</span> -->
-    <!-- JT-2026/11/23 - drop the repeated job title from the footer -->
-    <span>Portfolio</span>
+    <span>Built with Vue and Vite</span>
   </footer>
 </template>
