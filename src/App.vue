@@ -283,6 +283,16 @@ const projects = [
     // embed: "https://pinoy-struggle.vercel.app/"
     //JT-2026/12/19 - the hero game holds the embed now; project rows no longer embed the game
   },
+  //JT-2026/12/26 - add the pinoy struggle survival rpg and link its public project page
+  {
+    name: "Pinoy Struggle: Survival RPG",
+    type: "game in development",
+    stack: ["Godot 4.8", "GDScript", "Blender"],
+    summary:
+      "Chibi survival RPG about everyday life in the Philippines, for one or two players on one screen. Nine story chapters, in English and Filipino. Demo planned for March 2027.",
+    link: "https://github.com/josephntiotangco/pinoy-struggle-multi-platform-showcase",
+    linkLabel: "Project page"
+  },
   {
     name: "ATOP - Auditor Time Output Progress",
     // type: "Full-stack audit workflow",
