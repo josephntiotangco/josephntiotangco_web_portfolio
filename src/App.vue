@@ -51,7 +51,9 @@ const lastName = profile.name.slice(nameBreak + 1);
 const heroGame = {
   name: "Pinoy Struggle",
   embed: "https://pinoy-struggle.vercel.app/",
-  href: "https://pinoy-struggle.jnt-side.quest"
+  href: "https://pinoy-struggle.jnt-side.quest",
+  //JT-2027/01/01 - point to the survival rpg release from the hero caption
+  release: "https://t0cino.itch.io/pinoy-struggle"
 };
 
 //JT-2026/12/19 - drop the capability cards; the work and projects sections already show this
@@ -286,10 +288,18 @@ const projects = [
   //JT-2026/12/26 - add the pinoy struggle survival rpg and link its public project page
   {
     name: "Pinoy Struggle: Survival RPG",
-    type: "game in development",
+    // type: "game in development",
+    //JT-2027/01/01 - the game is officially released on itch.io
+    type: "free game for browser and Windows",
     stack: ["Godot 4.8", "GDScript", "Blender"],
+    // summary:
+    //   "Chibi survival RPG about everyday life in the Philippines, for one or two players on one screen. Nine story chapters, in English and Filipino. Demo planned for March 2027.",
+    //JT-2027/01/01 - match the released version on itch.io
     summary:
-      "Chibi survival RPG about everyday life in the Philippines, for one or two players on one screen. Nine story chapters, in English and Filipino. Demo planned for March 2027.",
+      "Chibi survival RPG about everyday life in the Philippines, for one or two players on one screen. Ten story chapters, in English and Filipino. Out now on itch.io.",
+    //JT-2027/01/01 - add the official itch.io release and its widget
+    release: "https://t0cino.itch.io/pinoy-struggle",
+    releaseWidget: "https://itch.io/embed/5778323?linkback=true",
     link: "https://github.com/josephntiotangco/pinoy-struggle-multi-platform-showcase",
     linkLabel: "Project page"
   },
@@ -622,6 +632,9 @@ async function showPost(image) {
         <figcaption>
           {{ heroGame.name }}, my browser game. Play it here, or
           <a :href="heroGame.href" target="_blank" rel="noreferrer">open it in a new tab</a>.
+          <!-- JT-2027/01/01 - mention the official release of the survival rpg -->
+          The survival RPG that followed it is
+          <a :href="heroGame.release" target="_blank" rel="noreferrer">out now on itch.io</a>.
         </figcaption>
       </figure>
     </section>
@@ -647,7 +660,21 @@ async function showPost(image) {
           <h3>{{ project.name }}<span class="type">, {{ project.type }}</span></h3>
           <p class="summary">{{ project.summary }}</p>
           <p class="stack">Built with {{ project.stack.join(", ") }}.</p>
-          <ul v-if="project.link || project.repository || project.post" class="proof" role="list">
+          <!-- JT-2027/01/01 - show the itch.io widget for officially released games -->
+          <iframe
+            v-if="project.releaseWidget"
+            class="releaseWidget"
+            :src="project.releaseWidget"
+            :title="`${project.name} on itch.io`"
+            width="552"
+            height="167"
+            loading="lazy"
+          ></iframe>
+          <ul v-if="project.release || project.link || project.repository || project.post" class="proof" role="list">
+            <li v-if="project.release">
+              <span class="tick" aria-hidden="true">✓</span>
+              <a :href="project.release" target="_blank" rel="noreferrer">Official release<span class="visuallyHidden">, {{ project.name }}</span></a>
+            </li>
             <li v-if="project.link">
               <span class="tick" aria-hidden="true">✓</span>
               <a :href="project.link" target="_blank" rel="noreferrer">{{ project.linkLabel || "Live demo" }}<span class="visuallyHidden">, {{ project.name }}</span></a>
